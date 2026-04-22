@@ -1,0 +1,271 @@
+/* 전체 배경색 및 기본 설정 변경 */
+body {
+  font-family: 'MapleStory', Arial, sans-serif;
+  line-height: 1.6;
+  background-color: #f4f7f6; /* 전체 페이지 배경색 추가 */
+  color: #333; /* 텍스트 가독성을 위해 완전한 검정 대신 짙은 회색 권장 */
+}
+/* Reset some default styles */
+body, h1, h2, h3, p, ul, li {
+    margin: 0;
+    padding: 0;
+  }
+  
+  body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+  }
+  
+  header {
+    background-color: #7a5ec7; /* 연하게 변경 */
+    color: #ffffff;
+    padding: 1rem;
+    text-align: center;
+  }
+  
+  header h1 {
+    font-size: 2.5rem;
+  }
+  
+  nav ul {
+    list-style: none;
+  }
+  
+  nav ul li {
+    display: inline;
+    margin-right: 1rem;
+  }
+  
+  nav ul li:last-child {
+    margin-right: 0;
+  }
+  
+  nav a {
+    color: #ffffff;
+    text-decoration: none;
+  }
+  
+  main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+  }
+  
+  .featured-post {
+    display: flex;
+    align-items: center;
+  }
+  
+  .featured-post img {
+    max-width: 50%;
+    margin-right: 2rem;
+  }
+  
+  .post-info h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+  
+  .read-more {
+    display: inline-block;
+    background-color: #3e07d7; /* 연하게 변경 */
+    color: #4c3ee6;
+    padding: 0.5rem 1rem;
+    text-decoration: none;
+    border-radius: 5px;
+  }
+  
+  .blog-posts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-gap: 2rem;
+  }
+  
+  .blog-post {
+    /* Blog post card styles go here */
+  }
+  
+  footer {
+    background-color: #555; /* 연하게 변경 */
+    color: #fff;
+    text-align: center;
+    padding: 1rem;
+  }
+
+  /* ... (이전 코드와 동일) ... */
+
+.sidebar {
+    flex: 1;
+    padding: 1rem;
+    background-color: #f2f2f2;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  .sidebar h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  
+  .sidebar ul {
+    list-style: none;
+  }
+  
+  .sidebar li {
+    margin-bottom: 0.5rem;
+  }
+
+  /* ... (이전 코드와 동일) ... */
+
+.sidebar {
+    position: fixed; /* 우측에 고정 */
+    top: 100px; /* 상단으로 고정 */
+    right: 0; /* 우측으로 고정 */
+    width: 250px; /* 사이드바의 너비 */
+    padding: 1rem;
+    background-color: #ffffff;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  /* ... (이전 코드와 동일) ... */
+
+  /* 이미지 슬라이드를 위한 스타일 */
+.slideshow {
+    max-width: 100%;
+    overflow: hidden;
+    position: relative;
+    white-space: nowrap;
+  }
+  
+  .slideshow img {
+    width: 100%;
+    height: auto;
+    display: inline-block;
+    opacity: 0;
+    transition: transform 1s ease-in-out, opacity 1s ease-in-out;
+  }
+  
+ /* 이미지 슬라이드를 위한 스타일 (원상복구) */
+.slideshow {
+    max-width: 100%;
+    overflow: hidden;
+    position: relative;
+    white-space: nowrap; /* 이미지들을 가로로 한 줄로 세움 */
+}
+  
+.slideshow img {
+    width: 100%;
+    height: auto;
+    display: inline-block;
+    opacity: 0;
+    transition: transform 1s ease-in-out, opacity 1s ease-in-out;
+}
+  
+.slideshow img.active {
+    opacity: 1;
+}
+  /* 메이플스토리 글꼴 적용 */
+@font-face {
+    font-family: 'MapleStory';
+    src: url('WooriMelon-Regular.ttf') format('truetype');
+  }
+  
+ /* styles.css */
+
+/* styles.css */
+
+body {
+  font-family: 'MapleStory', Arial, sans-serif;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+  color: #333;
+
+  /* 🌟 야란/푸리나(블루) + 플린스(퍼플) 매칭 그라데이션 🌟 */
+  /* 왼쪽 위에서 오른쪽 아래로 흐르는 세련된 색감입니다. */
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 30%, #7a5ec7 100%);
+  
+  /* 배경을 화면에 고정시켜서 스크롤해도 색감이 유지되게 합니다. */
+  background-attachment: fixed;
+  min-height: 100vh;
+}
+
+/* 💡 글자가 잘 보이도록 메인 컨텐츠 영역에 약간의 투명한 하얀 배경을 추가합니다. */
+main {
+  max-width: 1000px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background-color: rgba(255, 255, 255, 0.85); /* 85% 투명도 */
+  border-radius: 20px; /* 모서리를 둥글게 */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); /* 입체감 있는 그림자 */
+}
+
+/* 헤더 색상도 최애캐 톤에 맞춰서 조금 더 깊은 색으로 수정해볼게요. */
+header {
+  background-color: #1e3c72; /* 야란의 짙은 블루 톤 */
+  color: #ffffff;
+  padding: 1.5rem;
+  text-align: center;
+  border-bottom: 4px solid #7a5ec7; /* 하단에 플린스의 퍼플 포인트 */
+}
+
+/* 푸터도 통일감 있게 변경 */
+footer {
+  background-color: #1a1a1a;
+  color: #aaa;
+  text-align: center;
+  padding: 1.5rem;
+  margin-top: 2rem;
+}
+  /* ... (기존 코드와 동일) ... */
+
+.post-form {
+    margin-top: 2rem;
+  }
+  
+  .post-form h2 {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+  }
+  
+  .post-form input,
+  .post-form textarea {
+    display: block;
+    width: 100%;
+    padding: 0.5rem;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+  }
+  
+  #post-container {
+    margin-top: 2rem;
+  }
+  
+  .post {
+    border: 1px solid #000000;
+    padding: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  /* ... (이전 코드와 동일) ... */
+
+/* 일주일 일정을 위한 스타일 */
+.weekly-schedule {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 2rem;
+  }
+  
+  .weekly-schedule th, .weekly-schedule td {
+    padding: 1rem;
+    border: 1px solid #000000;
+    text-align: center;
+  }
+  
+  .weekly-schedule th {
+    background-color: #ffffff;
+    font-size: 1.2rem;
+  }
+  
+  .weekly-schedule td {
+    font-size: 1rem;
+  }

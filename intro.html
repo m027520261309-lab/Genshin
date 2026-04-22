@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>나의 최애캐 & 최강 파티 컬렉션</title>
+    <style>
+        @font-face {
+            font-family: 'MapleStory';
+            src: url('WooriMelon-Regular.ttf') format('truetype');
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'MapleStory', sans-serif;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            background-attachment: fixed;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        header {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, #fff, #fbc531);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding-bottom: 100px;
+        }
+
+        .char-card {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 25px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: 0.3s;
+        }
+
+        .char-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.12);
+        }
+
+        .char-name {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .element-tag {
+            padding: 5px 15px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+        }
+
+        .hydro { background: linear-gradient(45deg, #00d2ff, #3a7bd5); }
+        .electro { background: linear-gradient(45deg, #9d50bb, #6e48aa); }
+
+        .description {
+            text-align: center;
+            font-size: 0.95rem;
+            color: #ccc;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .party-section {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.25);
+            border-radius: 15px;
+            padding: 15px;
+        }
+
+        .party-title {
+            text-align: center;
+            font-size: 0.95rem;
+            color: #fbc531;
+            margin-bottom: 12px;
+            font-weight: bold;
+        }
+
+        .party-members {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .member {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 12px 5px;
+            border-radius: 10px;
+            text-align: center;
+            font-size: 0.85rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            transition: 0.2s;
+            user-select: none;
+        }
+
+        .member:hover {
+            color: #fbc531;
+            background: rgba(255, 255, 255, 0.15);
+            border-color: #fbc531;
+        }
+
+        .home-btn {
+            position: fixed;
+            bottom: 30px;
+            padding: 12px 30px;
+            background: #fbc531;
+            color: #0f2027;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            z-index: 100;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>최애 파티 도감</h1>
+    </header>
+
+    <div class="container">
+        <article class="char-card">
+            <div class="char-name">야란</div>
+            <div class="element-tag hydro">물 속성</div>
+            <p class="description">그림자 속의 정보 요원,<br>기동력과 화력을 모두 갖춘 서브 딜러</p>
+            <div class="party-section">
+                <div class="party-title">✨ 야란 파티: 푸야호한</div>
+                <div class="party-members">
+                    <div class="member" title="더블클릭하여 나무위키 보기" ondblclick="window.open('https://namu.wiki/w/푸리나', '_blank')">푸리나</div>
+                    <div class="member" title="더블클릭하여 나무위키 보기" ondblclick="window.open('https://namu.wiki/w/야란', '_blank')">야란</div>
+                    <div class="member" title="더블클릭하여 나무위키 보기" ondblclick="window.open('https://namu.wiki/w/호두(원신)', '_blank')">호두</div>
+                    <div class="member" title="더블클릭하여 나무위키 보기" ondblclick="window.open('https://namu.wiki/w/한운', '_blank')">한운</div>
+                </div>
+            </div>
+        </article>
+
+        <article class="char-card">
+            <div class="char-name">푸리나</div>
+            <div class="element-tag hydro">물 속성</div>
+            <p class="description">폰타인의 스타, 강력한 버프와<br>체력 조절 능력을 겸비한 서포터</p>
+            <div class="party-section">
+                <div class="party-title">✨ 푸리나 파티: 느푸종카</div>
+                <div class="party-members">
+                    <div class="member" title="더블클릭하여 나무위키 보기" ondblclick="window.open('https://namu.wiki/w/느비예트', '_blank')">느비예트</div>
+                    <div class="member" title="더블클릭하여 나무위키 보기" ondblclick="window.open('https://namu.wiki/w/푸리나', '_blank')">푸리나</div>
+                    <div class="member" title="더블클릭하여 나무위키 보기" ondblclick="window.open('https://namu.wiki/w/종려', '_blank')">종려</div>
+                    <div class="member" title="더블클릭하여 나무위키 보기" ondblclick="window.open('https://namu.wiki/w/카에데하라%20카즈하', '_blank')">카에데하라 카즈하</div>
+                </div>
+            </div>
+        </article>
+
+        <article class="char-card">
+            <div class="char-name">플린스</div>
+            <div class="element-tag electro">번개 속성</div>
+            <p class="description">전장을 휩쓰는 번개의 창,<br>압도적인 속도감을 자랑하는 메인 딜러</p>
+            <div class="party-section">
+                <div class="party-title">✨ 플린스 파티: 플아이설</div>
+                <div class="party-members">
+                    <div class="member" title="더블클릭하여 나무위키 보기" ondblclick="window.open('https://namu.wiki/w/플린스', '_blank')">플린스</div>
+                    <div class="member" title="더블클릭하여 나무위키 보기" ondblclick="window.open('https://namu.wiki/w/나히다', '_blank')">나히다</div>
+                    <div class="member" title="더블클릭하여 나무위키 보기" ondblclick="window.open('https://namu.wiki/w/쿠키%20시노부', '_blank')">쿠키 시노부</div>
+                    <div class="member" title="더블클릭하여 나무위키 보기" ondblclick="window.open('https://namu.wiki/w/설탕(원신)', '_blank')">설탕</div>
+                </div>
+            </div>
+        </article>
+    </div>
+
+    <a href="index.html" class="home-btn">메인 화면으로 돌아가기</a>
+
+</body>
+</html>

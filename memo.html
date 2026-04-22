@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>방명록</title>
+    <style>
+        /* 메이플스토리 글꼴 적용 */
+        @font-face {
+            font-family: 'MapleStory';
+            src: url('WooriMelon-Regular.ttf') format('truetype');
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            /* 사이트 전체 테마와 맞춘 그라데이션 배경 */
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 30%, #7a5ec7 100%);
+            background-attachment: fixed;
+            font-family: 'MapleStory', sans-serif;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 600px;
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            margin: 20px;
+        }
+
+        .header {
+            background-color: #1e3c72;
+            width: 100%;
+            padding: 15px 0;
+            text-align: center;
+            border-radius: 10px 10px 0 0;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            color: white;
+            margin: 0;
+            font-size: 2rem;
+        }
+
+        #guestbook-entries {
+            max-height: 350px;
+            overflow-y: auto;
+            margin-bottom: 25px;
+            padding-right: 5px;
+        }
+
+        /* 스크롤바 디자인 */
+        #guestbook-entries::-webkit-scrollbar {
+            width: 6px;
+        }
+        #guestbook-entries::-webkit-scrollbar-thumb {
+            background: #7a5ec7;
+            border-radius: 10px;
+        }
+
+        .guestbook-entry {
+            background-color: #f8f9fa;
+            border-left: 5px solid #7a5ec7;
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+        }
+
+        .guestbook-entry strong {
+            color: #1e3c72;
+        }
+
+        .guestbook-time {
+            display: block;
+            font-size: 0.8rem;
+            color: #888;
+            margin-top: 5px;
+        }
+
+        form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #1e3c72;
+        }
+
+        #name, #message {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-family: inherit;
+        }
+
+        #message {
+            height: 80px;
+            resize: none;
+        }
+
+        input[type="submit"] {
+            width: 100%;
+            padding: 15px;
+            background-color: #7a5ec7;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        input[type="submit"]:hover {
+            background-color: #1e3c72;
+        }
+
+        .back-link {
+            margin-top: 20px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            border-bottom: 1px solid white;
+            padding-bottom: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>방명록</h1>
+        </div>
+
+        <div id="guestbook-entries"></div>
+
+        <form id="guestbook-form">
+            <label for="name">닉네임</label>
+            <input type="text" id="name" name="name" placeholder="닉네임을 입력하세요" required>
+            
+            <label for="message">메시지</label>
+            <textarea id="message" name="message" placeholder="최애캐에게 메시지를 남겨주세요!" required></textarea>
+            
+            <input type="submit" value="방명록 남기기">
+        </form>
+    </div>
+
+    <a href="index.html" class="back-link">메인화면으로 돌아가기</a>
+
+    <script>
+        document.getElementById("guestbook-form").addEventListener("submit", function(event) {
+            event.preventDefault();
+            
+            var name = document.getElementById("name").value;
+            var message = document.getElementById("message").value;
+
+            var now = new Date();
+            var time = now.toLocaleString();
+
+            var entry = document.createElement("div");
+            entry.classList.add("guestbook-entry");
+            entry.innerHTML = "<strong>" + name + "</strong><br>" + 
+                              message + "<br>" +
+                              "<span class='guestbook-time'>" + time + "</span>";
+
+            var guestbook = document.getElementById("guestbook-entries");
+            guestbook.insertBefore(entry, guestbook.firstChild);
+
+            // 입력창 비우기
+            document.getElementById("name").value = "";
+            document.getElementById("message").value = "";
+        });
+    </script>
+</body>
+</html>

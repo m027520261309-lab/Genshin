@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>원신 나의 최애캐</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* 상단 메뉴를 예쁘게 가로로 정렬하는 스타일 (혹시 몰라 여기에 추가했습니다) */
+    nav ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      gap: 20px; /* 메뉴 사이 간격 */
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 1.1rem;
+      padding: 5px 10px;
+    }
+    nav a:hover {
+      background-color: rgba(255,255,255,0.2);
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <header style="background-color: #1e3c72; padding: 1.5rem; text-align: center; color: white;">
+    <h1 style="margin-bottom: 15px;">원신 나의 최애캐</h1>
+    
+    <nav>
+  <ul>
+    <li><a href="Chatbot.html">챗봇물어보기</a></li>
+    <li><a href="intro.html">최애캐 소개</a></li> 
+    <li><a href="memo.html">방명록</a></li>
+  </ul>
+</nav>
+
+  </header>
+
+  <main style="max-width: 1000px; margin: 2rem auto; padding: 2rem; background-color: rgba(255, 255, 255, 0.85); border-radius: 20px;">
+    <section class="featured-post">
+      <div class="post-info">
+        <h2>내가 가장 좋아하는 원신 캐릭터 TOP 3</h2>
+        <p>제가 원신에서 가장 좋아하는 캐릭터 3명인 야란, 푸리나, 그리고 플린스를 소개합니다!</p>
+      </div>
+    </section>
+
+   <div class="slideWrap" style="text-align: center; margin-bottom: 30px;">
+    <div class="slideshow">
+        <img src="./myImg/img1.jpg" alt="야란">
+        <img src="./myImg/img2.jpg" alt="푸리나">
+        <img src="./myImg/img3.jpg" alt="플린스">
+    </div>
+</div>
+  
+     <div class="post-form">
+        <h2>팬심 남기기 (자유 게시판)</h2>
+        <input type="text" id="post-title" placeholder="제목을 입력하세요" style="width: 100%; padding: 10px; margin-bottom: 10px;">
+        <textarea id="post-content" placeholder="자신의 최애캐도 적어보세요!" style="width: 100%; padding: 10px; margin-bottom: 10px; height: 100px;"></textarea>
+        <button id="submit-btn" style="padding: 10px 20px; background-color: #7a5ec7; color: white; border: none; border-radius: 5px; cursor: pointer;">게시하기</button>
+      </div>
+  
+      <div id="post-container"></div>
+  </main>
+
+  <aside class="sidebar" style="position: fixed; right: 20px; top: 100px; background: white; padding: 15px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1);">
+    <button id="toggle-sidebar-btn" style="cursor: pointer; background: #eee; border: 1px solid #ccc; padding: 5px;">숨기기</button>
+    <h2 style="font-size: 1.1rem; margin-top: 10px;">현재 접속 중인 유저</h2>
+    <ul id="online-users" style="list-style: none; padding: 0;"></ul>
+  </aside>
+
+  <footer style="background-color: #1a1a1a; color: #aaa; text-align: center; padding: 1.5rem; margin-top: 2rem;">
+    <p>&copy; 2026 원신 최애캐 블로그. All rights reserved.</p>
+  </footer>
+
+  <script src="scripts.js"></script>
+</body>
+</html>
